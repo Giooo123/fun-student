@@ -7,6 +7,7 @@ import com.example.student.repository.StudentRepository;
 import com.example.student.repository.UserRepository;
 import jakarta.annotation.PostConstruct;
 import lombok.RequiredArgsConstructor;
+import lombok.extern.slf4j.Slf4j;
 import org.springframework.security.crypto.password.PasswordEncoder;
 import org.springframework.stereotype.Component;
 import org.springframework.beans.factory.annotation.Value;
@@ -15,6 +16,7 @@ import java.util.Set;
 
 @Component
 @RequiredArgsConstructor
+@Slf4j
 public class AppInitializer {
     private final UserRepository userRepository;
     private final PasswordEncoder passwordEncoder;
@@ -38,7 +40,7 @@ public class AppInitializer {
             user.setPassword(passwordEncoder.encode(rawPassword));
             user.setRoles(roles);
             userRepository.save(user);
-            System.out.println("Создан пользователь c логином: " + email);
+            log.info("Создан демопользователь, id={}", user.getId());
         }
     }
     private void createStudentsIfEmpty() {
@@ -69,7 +71,7 @@ public class AppInitializer {
             studentRepository.save(s4);
             studentRepository.save(s5);
 
-            System.out.println("Созданы тестовые записи студентов.");
+            log.info("Созданы тестовые записи студентов.");
         }
     }
 }

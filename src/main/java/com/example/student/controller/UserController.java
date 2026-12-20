@@ -1,5 +1,7 @@
 package com.example.student.controller;
 
+import io.swagger.v3.oas.annotations.security.SecurityRequirement;
+
 import com.example.student.dto.user.UserRequest;
 import com.example.student.dto.user.UserResponse;
 import com.example.student.dto.user.UserResponseList;
@@ -12,6 +14,7 @@ import org.springframework.web.bind.annotation.*;
 import java.util.List;
 
 @RestController
+@SecurityRequirement(name = "bearerAuth")
 @RequestMapping("/api/v1/users")
 @RequiredArgsConstructor
 @PreAuthorize("hasRole('SUPER_ADMIN')")
